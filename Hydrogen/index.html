@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hydrogen Production Simulator - Renewable Energy Electrolysis</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>
+                    <i class="fas fa-atom"></i> Hydrogen Production Simulator for 
+                    <a href="https://www.linkedin.com/company/ecopulzegypt" 
+                       style="color: #0d6efd; font-weight: bold; text-decoration: underline;">
+                       Ecopulz
+                    </a>
+                  </h1>                                    
+            <p>Interactive 3D Visualization of Renewable Energy Electrolysis</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Control Panel -->
+            <div class="control-panel">
+                <div class="panel-section">
+                    <h3><i class="fas fa-sliders-h"></i> System Parameters</h3>
+                    
+                    <div class="parameter-group">
+                        <label for="voltage">Voltage (V)</label>
+                        <input type="range" id="voltage" min="1.2" max="2.5" step="0.1" value="1.8">
+                        <span class="value-display" id="voltage-value">1.8V</span>
+                    </div>
+
+                    <div class="parameter-group">
+                        <label for="current">Current Density (A/cm²)</label>
+                        <input type="range" id="current" min="0.1" max="2.0" step="0.1" value="1.0">
+                        <span class="value-display" id="current-value">1.0 A/cm²</span>
+                    </div>
+
+                    <div class="parameter-group">
+                        <label for="temperature">Temperature (°C)</label>
+                        <input type="range" id="temperature" min="20" max="80" step="5" value="25">
+                        <span class="value-display" id="temperature-value">25°C</span>
+                    </div>
+
+                    <div class="parameter-group">
+                        <label for="pressure">Pressure (bar)</label>
+                        <input type="range" id="pressure" min="1" max="30" step="1" value="1">
+                        <span class="value-display" id="pressure-value">1 bar</span>
+                    </div>
+
+                    <div class="parameter-group">
+                        <label for="water-quality">Water Quality (ppm)</label>
+                        <input type="range" id="water-quality" min="0.1" max="100" step="0.1" value="1.0">
+                        <span class="value-display" id="water-quality-value">1.0 ppm</span>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3><i class="fas fa-chart-line"></i> Real-time Metrics</h3>
+                    <div class="metrics-grid">
+                        <div class="metric">
+                            <span class="metric-label">Efficiency</span>
+                            <span class="metric-value" id="efficiency">75.2%</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">H₂ Production</span>
+                            <span class="metric-value" id="h2-production">2.4 L/min</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">O₂ Production</span>
+                            <span class="metric-value" id="o2-production">1.2 L/min</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Power Input</span>
+                            <span class="metric-value" id="power-input">3.2 kW</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Energy Cost</span>
+                            <span class="metric-value" id="energy-cost">$0.08/kWh</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3><i class="fas fa-play-circle"></i> Simulation Controls</h3>
+                    <div class="control-buttons">
+                        <button id="play-pause" class="btn btn-primary">
+                            <i class="fas fa-play"></i> Start
+                        </button>
+                        <button id="reset" class="btn btn-secondary">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                        <button id="optimize" class="btn btn-success">
+                            <i class="fas fa-magic"></i> Auto-Optimize
+                        </button>
+                        <button id="constraint-optimize" class="btn btn-info">
+                            <i class="fas fa-cogs"></i> Constraint Optimize
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3D Visualization -->
+            <div class="visualization-container">
+                <div id="threejs-container"></div>
+                
+                <!-- Animation Description -->
+                <div class="animation-description">
+                    <h4><i class="fas fa-info-circle"></i> What's Happening</h4>
+                    <p>🔵 <strong>Blue molecules</strong> = Water (H₂O) being split by electricity</p>
+                    <p>🔴 <strong>Red bubbles</strong> = Hydrogen gas (H₂) forming at the cathode</p>
+                    <p>🟠 <strong>Orange bubbles</strong> = Oxygen gas (O₂) forming at the anode</p>
+                    <p>⚡ <strong>Yellow particles</strong> = Electrons flowing through the system</p>
+                    <p>💡 <strong>Adjust parameters above</strong> to see real-time changes in the process!</p>
+                </div>
+                
+                <!-- Overlay Information -->
+                <div class="overlay-info">
+                    <div class="info-card" id="cathode-info">
+                        <h4>Cathode (-)</h4>
+                        <p>2H₂O + 2e⁻ → H₂ + 2OH⁻</p>
+                    </div>
+                    <div class="info-card" id="anode-info">
+                        <h4>Anode (+)</h4>
+                        <p>4OH⁻ → O₂ + 2H₂O + 4e⁻</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="charts-section">
+                <div class="chart-container">
+                    <h3><i class="fas fa-chart-area"></i> Performance Analysis</h3>
+                    <canvas id="performance-chart"></canvas>
+                </div>
+                
+                <div class="chart-container">
+                    <h3><i class="fas fa-chart-pie"></i> Energy Distribution</h3>
+                    <canvas id="energy-chart"></canvas>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2025 Hydrogen Production Simulator | Advanced Renewable Energy Visualization | Submitted to: <a href="https://www.linkedin.com/in/nermeen-mostafa-73307b142">Prof Nermeen</a></p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/simulation.js"></script>
+    <script src="js/visualization.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

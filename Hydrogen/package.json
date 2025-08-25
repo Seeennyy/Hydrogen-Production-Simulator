@@ -1,0 +1,44 @@
+{
+  "name": "hydrogen-production-simulator",
+  "version": "1.0.0",
+  "description": "Interactive 3D simulation of renewable energy hydrogen production through electrolysis",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "python -m http.server 8000",
+    "serve": "python -m http.server 8000"
+  },
+  "keywords": [
+    "hydrogen",
+    "electrolysis",
+    "renewable-energy",
+    "simulation",
+    "3d-visualization",
+    "threejs",
+    "chartjs",
+    "physics",
+    "chemistry",
+    "education",
+    "research"
+  ],
+  "author": "Hydrogen Production Simulator Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/hydrogen-production-simulator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/hydrogen-production-simulator/issues"
+  },
+  "homepage": "https://github.com/yourusername/hydrogen-production-simulator#readme",
+  "dependencies": {},
+  "devDependencies": {},
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+}
